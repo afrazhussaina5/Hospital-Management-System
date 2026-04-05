@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hospital Login</title>
+    <style>
+        body {
+            margin: 0;
+            background-image: url("https://th.bing.com/th/id/OIP.AYScGD5pinz2vIIWIiKZwQHaEK?w=283&h=180");
+            background-size: cover;
+            min-height: 100vh;
+            font-size: larger;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .logo {
+            width: 80px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            font-size: 18px;
+            color: brown;
+            font-weight: bold;
+        }
+
+        .menu .btn-link {
+            background: #0ea5e9;
+            padding: 8px 15px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .menu .btn-link:hover {
+            background: #0284c7;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 50px 20px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            width: 320px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .box h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .inputmax {
+            width: 100%;
+            height: 35px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            color: white;
+        }
+
+        .btn-doctor { background: #0ea5e9; }
+        .btn-patient { background: #0284c7; }
+        .btn-admin { background: #0c4a6e; color: white; }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .footer-text {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="https://img.freepik.com/premium-vector/medical-logo-template_1286368-93639.jpg?w=2000" class="logo">
+        <div class="menu">
+            <a href="first.html" style="color: #0369a1; text-decoration: none; font-size: 16px; font-weight: 600; margin-right: 15px;">Home</a>
+            <a href="first.html#about-section" style="color: #0369a1; text-decoration: none; font-size: 16px; font-weight: 600; margin-right: 15px;">About</a>
+            <a href="first.html" class="btn-link">Register</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Doctor Login -->
+        <div class="box">
+            <h2>👨‍⚕️ Doctor</h2>
+            <form id="doctorLoginForm">
+                <input id="docEmail" type="email" placeholder="Professional Email" class="inputmax" required>
+                <input id="docPassword" type="password" placeholder="Password" class="inputmax" required>
+                <input type="submit" value="Login as Doctor" class="btn btn-doctor">
+            </form>
+        </div>
+
+        <!-- Patient Login -->
+        <div class="box">
+            <h2>👤 Patient</h2>
+            <form id="patientLoginForm">
+                <input id="patEmail" type="email" placeholder="Email Address" class="inputmax" required>
+                <input id="patPassword" type="password" placeholder="Password" class="inputmax" required>
+                <input type="submit" value="Login as Patient" class="btn btn-patient">
+            </form>
+        </div>
+
+        <!-- Admin Login -->
+        <div class="box">
+            <h2>🏢 Admin</h2>
+            <form id="managementLoginForm">
+                <input id="manEmail" type="email" placeholder="Admin ID / Email" class="inputmax" required>
+                <input id="manPassword" type="password" placeholder="Access Key" class="inputmax" required>
+                <input type="submit" value="Login as Admin" class="btn btn-admin">
+            </form>
+        </div>
+    </main>
+
+    <script>
+    async function handleLogin(e, emailId, passwordId, role) {
+      e.preventDefault();
+      const email = document.getElementById(emailId).value;
+      const password = document.getElementById(passwordId).value;
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, role })
+        });
+        const data = await response.json();
+        
+        if (response.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          if(role === 'management') window.location.href = 'fifth.html';
+          else if(role === 'doctor') window.location.href = 'forth.html';
+          else window.location.href = 'third.html';
+        } else {
+          alert('Login Error: ' + data.msg);
+        }
+      } catch (error) {
+        console.error(error);
+        alert('Server error occurred');
+      }
+    }
+
+    document.getElementById('doctorLoginForm').addEventListener('submit', (e) => handleLogin(e, 'docEmail', 'docPassword', 'doctor'));
+    document.getElementById('patientLoginForm').addEventListener('submit', (e) => handleLogin(e, 'patEmail', 'patPassword', 'patient'));
+    document.getElementById('managementLoginForm').addEventListener('submit', (e) => handleLogin(e, 'manEmail', 'manPassword', 'management'));
+    </script>
+
+</body>
+</html>

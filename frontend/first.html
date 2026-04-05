@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>First Project</title>
+    <style>
+        body {
+            margin: 0;
+            background-image: url("https://static.vecteezy.com/system/resources/previews/024/348/400/original/white-elegant-texture-background-design-white-wallpaper-design-template-white-simple-background-texture-free-vector.jpg");
+            background-size: cover;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            font-size: larger;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .logo {
+            width: 90px;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            font-size: 20px;
+            color: brown;
+            font-weight: bold;
+        }
+
+        .menu .btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 45px;
+            width: 100px;
+            background: #0ea5e9;
+            color: white;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .menu .btn-link:hover {
+            background: #0284c7;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .box {
+            width: 450px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(6px);
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .inputmax {
+            width: 100%;
+            height: 32px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            background: #87ceeb;
+            transform: translateY(-1px);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="https://img.freepik.com/premium-vector/medical-logo-template_1286368-93639.jpg?w=2000" class="logo">
+        <div class="menu">
+            <a href="#about-section"
+                style="color: #0369a1; text-decoration: none; font-size: 16px; font-weight: 600; margin-right: 15px;">About</a>
+            <a href="second.html" class="btn-link">Login</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="box">
+            <h2>Register</h2>
+
+            <form id="registerForm">
+                <input type="hidden" id="regRole" value="patient">
+                <input type="hidden" id="regSpecialty" value="">
+
+                <label>Full Name</label><br>
+                <input class="inputmax" id="regName" type="text" required>
+
+                <label>Gender</label><br>
+                <input type="radio" name="gender" value="male" required> Male
+                <input type="radio" name="gender" value="female"> Female<br><br>
+
+                <label>Age</label><br>
+                <input class="inputmax" id="regAge" type="number" required>
+
+                <label>Contact Number</label><br>
+                <input class="inputmax" id="regContact" type="text" required>
+
+                <label>Email</label><br>
+                <input class="inputmax" id="regEmail" type="email" required>
+
+                <label>Address</label><br>
+                <input class="inputmax" id="regAddress" type="text" required>
+
+                <label>Password</label><br>
+                <input class="inputmax" id="regPassword" type="password" required>
+
+                <input type="submit" value="Submit" class="btn">
+            </form>
+
+            <div class="footer-text">
+                Already have an account? <a href="second.html">Login here</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about-section"
+        style="max-width: 900px; margin: 40px auto; padding: 40px; background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.05);">
+        <h2 style="color: #0c4a6e; font-size: 32px; text-align: center; margin-bottom: 30px; font-weight: 800;">About
+            Our Hospital</h2>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <div>
+                <h3 style="color: #0284c7; margin-bottom: 12px; font-size: 20px;">Our Mission</h3>
+                <p style="color: #334155; line-height: 1.6; font-size: 16px;">We are dedicated to providing
+                    compassionate, patient-centered care through the integration of state-of-the-art technology and
+                    evidence-based practice. Our goal is to ensure the highest quality of life for our community.</p>
+            </div>
+            <div>
+                <h3 style="color: #0284c7; margin-bottom: 12px; font-size: 20px;">World-Class Expertise</h3>
+                <p style="color: #334155; line-height: 1.6; font-size: 16px;">Our medical team comprises top-tier
+                    specialists from around the globe, covering disciplines from Advanced Cardiology to Precision
+                    Surgery and specialized Pediatric care.</p>
+            </div>
+        </div>
+
+        <div
+            style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(2, 132, 199, 0.1); text-align: center;">
+            <p style="color: #64748b; font-size: 15px; font-style: italic;">"Excellence in Healthcare, Every Day for
+                Everyone."</p>
+        </div>
+    </section>
+
+    <script>
+
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('regName').value;
+            const age = document.getElementById('regAge').value;
+            const contactNumber = document.getElementById('regContact').value;
+            const email = document.getElementById('regEmail').value;
+            const address = document.getElementById('regAddress').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            const specialty = document.getElementById('regSpecialty').value;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, password, gender, age, contactNumber, address, role, specialty })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Registration successful! Please login.');
+                    window.location.href = 'second.html';
+                } else {
+                    alert('Error: ' + data.msg);
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Server error occurred');
+            }
+        });
+
+        // Specialty field logic removed since doctors cannot register here.
+    </script>
+
+</body>
+
+</html>

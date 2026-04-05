@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard — Hospital Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 30px 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-logo .icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
+        }
+
+        .sidebar-logo h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-links li {
+            margin-bottom: 4px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #f1f5f9;
+            color: #0ea5e9;
+        }
+
+        .nav-links a .nav-icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-links .alert-count {
+            margin-left: auto;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 1px solid #fecdd3;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+        }
+
+        .user-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-details span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #fee2e2;
+            background: #fef2f2;
+            color: #ef4444;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #fee2e2;
+        }
+
+        /* ── Main Content ── */
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .page-header p {
+            color: #64748b;
+            margin-top: 4px;
+            font-size: 14px;
+        }
+
+        /* ── Stats Cards ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+            background: #f8fafc;
+        }
+
+        .stat-card .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* ── Sections ── */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ── Emergency Alert Card ── */
+        .emergency-card {
+            background: rgba(239, 68, 68, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: pulse-bg 3s infinite;
+        }
+
+        .emergency-card {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.05);
+        }
+
+        .emergency-card .em-info {
+            flex: 1;
+        }
+
+        .emergency-card .em-name {
+            font-weight: 700;
+            color: #b91c1c;
+            font-size: 16px;
+        }
+
+        .emergency-card .em-detail {
+            color: #7f1d1d;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .emergency-card .em-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* ── Table ── */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        td {
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+            background: #ffffff;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* ── Badges ── */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-pending { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; }
+        .badge-approved { background: #ecfdf5; color: #047857; border: 1px solid #d1fae5; }
+        .badge-completed { background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+        .badge-rejected { background: #fef2f2; color: #b91c1c; border: 1px solid #fee2e2; }
+        .badge-emergency { background: #fee2e2; color: #dc2626; border: 1px solid #fecdd3; font-weight: 700; }
+        .badge-regular { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+        /* ── Buttons ── */
+        .action-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            margin: 2px;
+        }
+
+        .btn-approve {
+            background: #eff6ff;
+            color: #0ea5e9;
+            border: 1px solid #dbeafe;
+        }
+
+        .btn-approve:hover {
+            background: #dbeafe;
+        }
+
+        .btn-complete {
+            background: #eff6ff;
+            color: #3b82f6;
+            border: 1px solid #dbeafe;
+        }
+
+        .btn-complete:hover {
+            background: #dbeafe;
+        }
+
+        .btn-reject {
+            background: #fef2f2;
+            color: #ef4444;
+            border: 1px solid #fee2e2;
+        }
+
+        .btn-reject:hover {
+            background: #fee2e2;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #64748b;
+            padding: 40px 20px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <div class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </div>
+            <h2>MediCare</h2>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#" class="active" data-section="dashboard"><span class="nav-icon">📊</span> Dashboard</a></li>
+            <li><a href="#" data-section="appointments"><span class="nav-icon">📋</span> All Appointments</a></li>
+            <li><a href="#" data-section="emergencies"><span class="nav-icon">🚨</span> Emergency Alerts <span class="alert-count" id="emBadge">0</span></a></li>
+            <li><a href="#" data-section="profile"><span class="nav-icon">⚙️</span> Profile Settings</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="avatarInitial">D</div>
+                <div class="user-details">
+                    <h4 id="sidebarName">Doctor</h4>
+                    <span id="sidebarSpecialty">Doctor</span>
+                </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1 id="welcomeMsg">Good Evening, Doctor!</h1>
+            <p>Manage your appointments and patient care</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total Appointments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-value" id="statPending">0</div>
+                <div class="stat-label">Pending Approval</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="statApproved">0</div>
+                <div class="stat-label">Approved</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚨</div>
+                <div class="stat-value" id="statEmergency">0</div>
+                <div class="stat-label">Emergency Alerts</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div class="section active" id="sec-dashboard">
+            <!-- Emergency Alerts Preview -->
+            <div class="panel" id="emergencyPanel" style="display: none;">
+                <h2>🚨 Emergency Alerts</h2>
+                <div id="emergencyPreview"></div>
+            </div>
+
+            <!-- Recent Appointments -->
+            <div class="panel">
+                <h2>📋 Recent Appointments</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Age</th>
+                                <th>Date & Time</th>
+                                <th>Problem</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentAppointmentsBody"></tbody>
+                    </table>
+                    <div class="no-data" id="recentNoData" style="display: none;">No appointments yet.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Appointments Section -->
+        <div class="section" id="sec-appointments">
+            <div class="panel">
+                <h2>📋 All Appointments</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Age</th>
+                                <th>Date & Time</th>
+                                <th>Problem</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allAppointmentsBody"></tbody>
+                    </table>
+                    <div class="no-data" id="allNoData" style="display: none;">No appointments found.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergencies Section -->
+        <div class="section" id="sec-emergencies">
+            <div class="panel">
+                <h2>🚨 All Emergency Appointments</h2>
+                <div id="emergencyList"></div>
+                <div class="no-data" id="emergencyNoData" style="display: none;">No emergency alerts. All clear! ✅</div>
+            </div>
+        </div>
+
+        <!-- Profile Settings Section -->
+        <div class="section" id="sec-profile">
+            <div class="panel" style="max-width: 800px;">
+                <h2>⚙️ Profile Settings</h2>
+                <div style="margin-top: 25px;">
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #64748b;">Professional Bio</label>
+                        <textarea id="bioText" rows="5" style="width: 100%; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; color: #1e293b; padding: 15px; font-family: inherit; resize: none;" placeholder="Describe your experience, expertise and medical philosophy..."></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #64748b;">Weekly Availability</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <label style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px 15px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;">
+                                <input type="checkbox" name="availability" value="Monday" class="day-check" style="accent-color: #10b981; width: 18px; height: 18px;">
+                                <span style="font-size: 14px; color: #475569;">Monday</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px 15px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;">
+                                <input type="checkbox" name="availability" value="Tuesday" class="day-check" style="accent-color: #10b981; width: 18px; height: 18px;">
+                                <span style="font-size: 14px; color: #475569;">Tuesday</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px 15px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;">
+                                <input type="checkbox" name="availability" value="Wednesday" class="day-check" style="accent-color: #10b981; width: 18px; height: 18px;">
+                                <span style="font-size: 14px; color: #475569;">Wednesday</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px 15px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;">
+                                <input type="checkbox" name="availability" value="Thursday" class="day-check" style="accent-color: #10b981; width: 18px; height: 18px;">
+                                <span style="font-size: 14px; color: #475569;">Thursday</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px 15px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;">
+                                <input type="checkbox" name="availability" value="Friday" class="day-check" style="accent-color: #10b981; width: 18px; height: 18px;">
+                                <span style="font-size: 14px; color: #475569;">Friday</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px 15px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;">
+                                <input type="checkbox" name="availability" value="Saturday" class="day-check" style="accent-color: #10b981; width: 18px; height: 18px;">
+                                <span style="font-size: 14px; color: #475569;">Saturday</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px 15px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;">
+                                <input type="checkbox" name="availability" value="Sunday" class="day-check" style="accent-color: #10b981; width: 18px; height: 18px;">
+                                <span style="font-size: 14px; color: #475569;">Sunday</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="saveProfileBtn" style="padding: 14px 40px; background: #0ea5e9; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(14, 165, 233, 0.1);">
+                        Save Settings
+                    </button>
+                    <p id="profileStatus" style="margin-top: 15px; font-size: 14px; display: none;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        const userStr = localStorage.getItem('user');
+
+        if (!token || !userStr) {
+            window.location.href = 'second.html';
+        }
+
+        const user = JSON.parse(userStr);
+        if (user.role !== 'doctor') {
+            alert('Access Denied');
+            window.location.href = 'second.html';
+        }
+
+        // Set user info
+        const hour = new Date().getHours();
+        const greeting = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
+        document.getElementById('welcomeMsg').textContent = `${greeting}, Dr. ${user.fullName}!`;
+        document.getElementById('sidebarName').textContent = 'Dr. ' + user.fullName;
+        document.getElementById('sidebarSpecialty').textContent = user.specialty || 'General Practitioner';
+        document.getElementById('avatarInitial').textContent = user.fullName.charAt(0).toUpperCase();
+
+        // Populate Profile Settings
+        document.getElementById('bioText').value = user.bio || '';
+        if (user.availability) {
+            document.querySelectorAll('.day-check').forEach(cb => {
+                if (user.availability.includes(cb.value)) cb.checked = true;
+            });
+        }
+
+        // Save Profile
+        document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+            const bio = document.getElementById('bioText').value;
+            const availability = Array.from(document.querySelectorAll('.day-check:checked')).map(cb => cb.value);
+            const status = document.getElementById('profileStatus');
+
+            try {
+                const res = await fetch('/api/auth/profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'x-auth-token': token },
+                    body: JSON.stringify({ bio, availability })
+                });
+                if (res.ok) {
+                    status.textContent = '✅ Profile updated successfully!';
+                    status.style.color = '#34d399';
+                    const updatedUser = await res.json();
+                    localStorage.setItem('user', JSON.stringify({ ...user, bio: updatedUser.bio, availability: updatedUser.availability }));
+                } else {
+                    status.textContent = '❌ Failed to update profile';
+                    status.style.color = '#ef4444';
+                }
+            } catch (e) {
+                status.textContent = '❌ Server error';
+                status.style.color = '#ef4444';
+            }
+            status.style.display = 'block';
+            setTimeout(() => { status.style.display = 'none'; }, 3000);
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'second.html';
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                const sectionId = 'sec-' + link.dataset.section;
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        function renderRow(app) {
+            const isEmergency = (app.type || 'regular') === 'emergency';
+            return `
+                <tr>
+                    <td style="font-weight: 600;">${app.patientName}</td>
+                    <td>${app.patientAge || 'N/A'}</td>
+                    <td>${app.date} at ${app.time}</td>
+                    <td>${app.problem}</td>
+                    <td><span class="badge ${isEmergency ? 'badge-emergency' : 'badge-regular'}">${(app.type || 'regular').toUpperCase()}</span></td>
+                    <td><span class="badge badge-${app.status.toLowerCase()}">${app.status}</span></td>
+                    <td>
+                        ${app.status === 'Pending' ? `<button class="action-btn btn-approve" onclick="updateStatus('${app._id}', 'Approved')">✅ Approve</button>` : ''}
+                        ${app.status === 'Approved' ? `<button class="action-btn btn-complete" onclick="updateStatus('${app._id}', 'Completed')">🏁 Complete</button>` : ''}
+                        ${(app.status === 'Pending' || app.status === 'Approved') ? `<button class="action-btn btn-reject" onclick="updateStatus('${app._id}', 'Rejected')">❌ Reject</button>` : ''}
+                    </td>
+                </tr>
+            `;
+        }
+
+        function renderEmergencyCard(app) {
+            return `
+                <div class="emergency-card">
+                    <div class="em-info">
+                        <div class="em-name">🚨 ${app.patientName} (Age: ${app.patientAge || 'N/A'})</div>
+                        <div class="em-detail">${app.problem} — ${app.date} at ${app.time} | Status: ${app.status}</div>
+                    </div>
+                    <div class="em-actions">
+                        ${app.status === 'Pending' ? `<button class="action-btn btn-approve" onclick="updateStatus('${app._id}', 'Approved')">✅ Approve</button>` : ''}
+                        ${app.status === 'Approved' ? `<button class="action-btn btn-complete" onclick="updateStatus('${app._id}', 'Completed')">🏁 Complete</button>` : ''}
+                        ${(app.status === 'Pending' || app.status === 'Approved') ? `<button class="action-btn btn-reject" onclick="updateStatus('${app._id}', 'Rejected')">❌ Reject</button>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadAppointments() {
+            try {
+                const res = await fetch('/api/appointments/doctor', { headers: { 'x-auth-token': token } });
+                const appointments = await res.json();
+
+                // Stats
+                const pending = appointments.filter(a => a.status === 'Pending');
+                const approved = appointments.filter(a => a.status === 'Approved');
+                const emergencies = appointments.filter(a => (a.type || 'regular') === 'emergency' && (a.status === 'Pending' || a.status === 'Approved'));
+
+                document.getElementById('statTotal').textContent = appointments.length;
+                document.getElementById('statPending').textContent = pending.length;
+                document.getElementById('statApproved').textContent = approved.length;
+                document.getElementById('statEmergency').textContent = emergencies.length;
+                document.getElementById('emBadge').textContent = emergencies.length;
+
+                // Dashboard - Emergency Preview
+                const emPanel = document.getElementById('emergencyPanel');
+                const emPreview = document.getElementById('emergencyPreview');
+                if (emergencies.length > 0) {
+                    emPanel.style.display = 'block';
+                    emPreview.innerHTML = emergencies.slice(0, 3).map(renderEmergencyCard).join('');
+                } else {
+                    emPanel.style.display = 'none';
+                }
+
+                // Dashboard - Recent table (top 8)
+                const recentBody = document.getElementById('recentAppointmentsBody');
+                const recentNoData = document.getElementById('recentNoData');
+                if (appointments.length === 0) {
+                    recentBody.innerHTML = '';
+                    recentNoData.style.display = 'block';
+                } else {
+                    recentNoData.style.display = 'none';
+                    recentBody.innerHTML = appointments.slice(0, 8).map(renderRow).join('');
+                }
+
+                // All appointments
+                const allBody = document.getElementById('allAppointmentsBody');
+                const allNoData = document.getElementById('allNoData');
+                if (appointments.length === 0) {
+                    allBody.innerHTML = '';
+                    allNoData.style.display = 'block';
+                } else {
+                    allNoData.style.display = 'none';
+                    allBody.innerHTML = appointments.map(renderRow).join('');
+                }
+
+                // Emergencies section
+                const emList = document.getElementById('emergencyList');
+                const emNoData = document.getElementById('emergencyNoData');
+                const allEmergencies = appointments.filter(a => (a.type || 'regular') === 'emergency');
+                if (allEmergencies.length === 0) {
+                    emList.innerHTML = '';
+                    emNoData.style.display = 'block';
+                } else {
+                    emNoData.style.display = 'none';
+                    emList.innerHTML = allEmergencies.map(renderEmergencyCard).join('');
+                }
+
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function updateStatus(id, status) {
+            try {
+                const response = await fetch(`/api/appointments/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'x-auth-token': token },
+                    body: JSON.stringify({ status })
+                });
+                if (response.ok) {
+                    loadAppointments();
+                } else {
+                    alert('Error updating status');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Initialize
+        loadAppointments();
+    </script>
+</body>
+</html>

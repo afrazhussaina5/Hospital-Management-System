@@ -1,0 +1,14 @@
+{
+  "name": "hospital_management",
+  "version": "1.0.0",
+  "description": "Hospital Management System (MERN)",
+  "scripts": {
+    "install-backend": "cd backend && npm install",
+    "start": "node backend/server.js",
+    "render-postbuild": "npm run install-backend"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}
